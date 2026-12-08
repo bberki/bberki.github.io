@@ -1,0 +1,438 @@
+/* Mono: black-and-white developer-platform look. Centered hero over a soft
+   multi-color glow, hairline-divided 2-col grids, uppercase mono labels, pill buttons. */
+
+@font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/geist/latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/geist/latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/geist-mono/latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/geist-mono/latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light;
+    --bg: #fafafa;
+    --surface: #fff;
+    --surface-soft: #f5f5f5;
+    --ink: #171717;
+    --body: #4d4d4d;
+    --label: #666; /* mono labels: the source's #888 fails AA on #fafafa */
+    --hairline: #ebebeb;
+    --hairline-strong: #8f8f8f;
+    --link: #0070f3;
+    --link-deep: #0761d1; /* for links on #fafafa, where #0070f3 is just under 4.5:1 */
+    --shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 2px 2px rgba(0, 0, 0, 0.04);
+    --radius: 8px;
+    --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--link-deep);
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline-color: var(--link);
+}
+
+.skip-link {
+    border-color: var(--hairline);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+}
+
+/* Theme switcher (position from base.css) */
+.theme-switcher {
+    border-color: var(--hairline);
+    border-radius: 999px;
+    padding: 0.3rem 0.4rem 0.3rem 0.75rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    box-shadow: var(--shadow);
+}
+
+.theme-switcher label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--label);
+}
+
+.theme-switcher select {
+    border-color: var(--hairline-strong);
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+section {
+    padding: 3rem 0;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Section labels: uppercase mono captions */
+h2 {
+    margin-bottom: 1rem;
+    color: var(--label);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.section-intro {
+    margin: -0.25rem 0 1.25rem;
+    color: var(--body);
+    font-size: 0.9375rem;
+}
+
+/* Hero: centered over the gradient glow */
+.hero {
+    position: relative;
+    overflow: hidden; /* keeps the glow from widening the page */
+    padding: 6rem 0 4rem;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    width: min(760px, calc(100% - 6rem)); /* leave room for the blur to fade before the clip */
+    height: 340px;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(closest-side at 22% 55%, rgba(0, 124, 240, 0.26), transparent),
+        radial-gradient(closest-side at 38% 35%, rgba(0, 223, 216, 0.28), transparent),
+        radial-gradient(closest-side at 55% 60%, rgba(121, 40, 202, 0.18), transparent),
+        radial-gradient(closest-side at 70% 40%, rgba(255, 0, 128, 0.2), transparent),
+        radial-gradient(closest-side at 82% 62%, rgba(249, 203, 40, 0.26), transparent);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+}
+
+.eyebrow {
+    margin: 0 0 1rem;
+    color: var(--body);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: var(--ink);
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em; /* -2.4px at 48px */
+    overflow-wrap: break-word;
+}
+
+.lead {
+    max-width: 38rem;
+    margin: 1.25rem auto 0;
+    color: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.55;
+}
+
+.meta {
+    margin: 1rem 0 0;
+    color: var(--body);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Pill buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.button:hover {
+    text-decoration: none;
+    border-color: #d4d4d4;
+    background: var(--bg);
+}
+
+.button.primary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+}
+
+a.button.primary:hover {
+    border-color: #383838;
+    background: #383838;
+}
+
+/* Hairline-divided grid: no gaps, shared borders */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--hairline);
+    border-left: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--surface);
+}
+
+.card h3 {
+    color: var(--ink);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+.card p {
+    margin: 0.5rem 0 0;
+    color: var(--body);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.card a {
+    color: var(--link);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    background: var(--surface-soft);
+    color: var(--body);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.card .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* More on GitHub: a white hairline panel with divided rows */
+.more-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.more-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 0.875rem 1.25rem;
+}
+
+.more-list li + li {
+    border-top: 1px solid var(--hairline);
+}
+
+.more-list a {
+    color: var(--link);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.more-desc {
+    min-width: 0;
+    color: var(--body);
+    font-size: 0.875rem;
+}
+
+.more-lang {
+    color: var(--label);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.more-all {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Skills: mono chips on white */
+.skills {
+    margin-top: 0;
+}
+
+.skills li {
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8125rem;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 2rem 1.5rem 2.5rem;
+    color: var(--label);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    section {
+        padding: 2.5rem 0;
+    }
+
+    .hero {
+        padding: 4rem 0 3rem;
+    }
+
+    .lead {
+        font-size: 1.0625rem;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .more-list li {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.875rem 1rem;
+    }
+
+    .more-lang {
+        text-align: left;
+    }
+}
