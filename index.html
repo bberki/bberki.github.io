@@ -3,36 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Portfolio</title>
-    <link rel="stylesheet" href="styles.css"> 
+    <title>Buğra Berk İnci — Software Developer</title>
+    <meta name="description" content="Buğra Berk İnci, software developer and Ankara University student. Projects in Python and deep learning, C# / .NET, Java, and full-stack JavaScript.">
+    <meta name="color-scheme" content="dark">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>My GitHub Portfolio</h1>
-        <p>Showcasing my work and projects</p>
-        <div class="social-links">
-            <a href="https://github.com/bberki" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/bugraberkinci/" target="_blank">LinkedIn</a>
-        </div>
-    </header>
+    <a class="skip-link" href="#projects">Skip to projects</a>
 
-    <section class="projects">
-        <h2>Projects</h2>
-        <div class="project">
-            <h3>Connect 4 Game</h3>
-            <p>A great project featuring the Connect 4 game</p>
-            <a href="https://github.com/alibrky04/Connect_4" target="_blank">View Project</a>
-        </div>
-        <div class="project">
-            <h3>Unity Game Development</h3>
-            <p>Another amazing project using Unity Game Engine</p>
-            <!-- No link here as requested -->
-            <a href="#">View Project</a>
-        </div>
-    </section>
+    <main class="container">
+        <section id="hero" class="hero">
+            <p class="eyebrow">Software Developer · Ankara University</p>
+            <h1>Buğra Berk İnci</h1>
+            <p class="lead">
+                I build software across the stack: deep-learning models in Python, .NET backends,
+                full-stack JavaScript apps, and Java desktop applications.
+                Below are selected projects with source code, plus a few live demos you can try in the browser.
+            </p>
+            <p class="meta"><span class="todo">Degree &amp; graduation year: TODO</span></p>
+            <ul class="hero-links">
+                <li><a class="button primary" href="https://github.com/bberki" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a class="button" href="https://www.linkedin.com/in/bugraberkinci/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><span class="button todo">Email: TODO</span></li>
+                <li><span class="button todo">CV: TODO</span></li>
+            </ul>
+        </section>
 
-    <footer>
-        <p>&copy; 2025 My GitHub Portfolio</p>
+        <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Featured Projects</h2>
+            <div class="grid">
+                <article class="card project-card">
+                    <h3>Dental-Net</h3>
+                    <p>Biometric identification from panoramic dental X-rays for forensic and disaster-victim identification. A fine-tuned ResNet50, trained with curriculum-style augmentation (noise, rotation, partial tooth loss), feeds a fast vector similarity search that matches unknown individuals against a records database.</p>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>Deep learning</li>
+                        <li>ResNet50</li>
+                        <li>Vector search</li>
+                    </ul>
+                    <p class="card-links"><a href="https://github.com/bberki/dental-id-tool" target="_blank" rel="noopener">Code</a></p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>ClinicFlow</h3>
+                    <p>Clinic management backend in .NET 8 built on Clean Architecture, with separate Domain, Application, Infrastructure and API layers. Uses CQRS through the Mediator pattern and JWT authentication.</p>
+                    <ul class="tags">
+                        <li>C#</li>
+                        <li>.NET 8</li>
+                        <li>ASP.NET Core</li>
+                        <li>Clean Architecture</li>
+                        <li>CQRS</li>
+                        <li>JWT</li>
+                    </ul>
+                    <p class="card-links"><a href="https://github.com/bberki/ClinicFlow" target="_blank" rel="noopener">Code</a></p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>Meteosphere</h3>
+                    <p>Full-stack weather app with a React + Vite frontend and an Express + MongoDB API. Users can register and log in, save favorite cities, and comment on cities.</p>
+                    <ul class="tags">
+                        <li>React</li>
+                        <li>Vite</li>
+                        <li>Node.js</li>
+                        <li>Express</li>
+                        <li>MongoDB</li>
+                    </ul>
+                    <p class="card-links"><a href="https://github.com/bberki/meteosphere" target="_blank" rel="noopener">Code</a></p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>Course Registration</h3>
+                    <p>Java Swing desktop app with Student and Admin roles. Students build a cart of open courses under a 30-credit cap; admins manage the course list. Object-oriented design around an abstract User, Course and CourseManager.</p>
+                    <ul class="tags">
+                        <li>Java</li>
+                        <li>Swing</li>
+                        <li>OOP</li>
+                    </ul>
+                    <p class="card-links"><a href="https://github.com/bberki/course-registration" target="_blank" rel="noopener">Code</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="demos" aria-labelledby="demos-title">
+            <h2 id="demos-title">Live Demos</h2>
+            <p class="section-intro">Small browser projects you can try right now.</p>
+            <div class="grid">
+                <article class="card demo-card">
+                    <h3>Focus Assistant</h3>
+                    <p>Productivity toolkit: a 5-minute-rule timer, a Pomodoro timer with progress, a task-splitting list, and a phone-lock timer.</p>
+                    <ul class="tags">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://bberki.github.io/productivity_app/" target="_blank" rel="noopener">Live demo</a>
+                        <a href="https://github.com/bberki/productivity_app" target="_blank" rel="noopener">Code</a>
+                    </p>
+                </article>
+
+                <article class="card demo-card">
+                    <h3>Mobile UI Test Dashboard</h3>
+                    <p>React prototype for mobile UI consistency testing: test scenarios, simulated runs across device profiles (HD, FHD, 2K), and reports.</p>
+                    <ul class="tags">
+                        <li>React</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://bberki.github.io/mobile-ui-test/" target="_blank" rel="noopener">Live demo</a>
+                        <a href="https://github.com/bberki/mobile-ui-test" target="_blank" rel="noopener">Code</a>
+                    </p>
+                </article>
+
+                <article class="card demo-card">
+                    <h3>Dandelions</h3>
+                    <p>Two-player abstract strategy game: Dandelions versus Wind on a 5×5 meadow over 7 rounds.</p>
+                    <ul class="tags">
+                        <li>HTML</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://bberki.github.io/dandelions_game/" target="_blank" rel="noopener">Live demo</a>
+                        <a href="https://github.com/bberki/dandelions_game" target="_blank" rel="noopener">Code</a>
+                    </p>
+                </article>
+
+                <article class="card demo-card">
+                    <h3>Hollow Knight Tracker</h3>
+                    <p>Boss and 112% completion tracker with filters, search, notes and progress bars. Saves to localStorage and supports JSON import/export.</p>
+                    <ul class="tags">
+                        <li>HTML</li>
+                        <li>JavaScript</li>
+                        <li>localStorage</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://bberki.github.io/hollow_knight_tracker/" target="_blank" rel="noopener">Live demo</a>
+                        <a href="https://github.com/bberki/hollow_knight_tracker" target="_blank" rel="noopener">Code</a>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="more" aria-labelledby="more-title">
+            <h2 id="more-title">More on GitHub</h2>
+            <ul class="more-list">
+                <li>
+                    <a href="https://github.com/bberki/EvolutionarySurvival" target="_blank" rel="noopener">EvolutionarySurvival</a>
+                    <span class="more-desc">Evolutionary agent survival simulation.</span>
+                    <span class="more-lang">Python</span>
+                </li>
+                <li>
+                    <a href="https://github.com/bberki/monkey_matcher" target="_blank" rel="noopener">Gesture Tracker</a>
+                    <span class="more-desc">Real-time hand and head gesture detection from a webcam.</span>
+                    <span class="more-lang">Python · OpenCV · MediaPipe</span>
+                </li>
+                <li>
+                    <a href="https://github.com/bberki/Student_Attendance" target="_blank" rel="noopener">Student_Attendance</a>
+                    <span class="more-desc">Exploratory analysis of student performance data, plus an app.</span>
+                    <span class="more-lang">Python · Jupyter</span>
+                </li>
+                <li>
+                    <a href="https://github.com/bberki/PhonocardiogramProject" target="_blank" rel="noopener">PhonocardiogramProject</a>
+                    <span class="more-desc">Heart-sound (phonocardiogram) project.</span>
+                    <span class="more-lang">Java</span>
+                </li>
+                <li>
+                    <a href="https://github.com/bberki/air_hockey" target="_blank" rel="noopener">air_hockey</a>
+                    <span class="more-desc">Air hockey game in the browser.</span>
+                    <span class="more-lang">HTML · JavaScript</span>
+                </li>
+            </ul>
+            <p class="more-all"><a href="https://github.com/bberki?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a></p>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <ul class="tags skills">
+                <li>Python</li>
+                <li>C# / .NET</li>
+                <li>Java</li>
+                <li>JavaScript / React</li>
+                <li>Node.js</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Buğra Berk İnci</p>
     </footer>
 </body>
 </html>

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check index.html against the portfolio spec. Use --online to also test external links."""
 import sys
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,7 +15,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids, self.links, self.text = set(), [], []
+        self.ids, self.links = set(), []
         self.stack = []  # (tag, section id or None) for open elements
         self.counts = {}  # (section id, class) -> descendant count
 
@@ -35,9 +36,6 @@ class Page(HTMLParser):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
                 break
-
-    def handle_data(self, data):
-        self.text.append(data)
 
 
 def fetch(url):
@@ -86,7 +84,9 @@ def main():
         urls = sorted({a["href"].strip() for a in page.links if (a.get("href") or "").strip().startswith(("http://", "https://"))})
         for url in urls:
             status = fetch(url)
-            if not isinstance(status, int) or status >= 400:
+            if "linkedin.com" in url and status in (403, 429, 999):
+                print(f"warn {status} (bot-blocked, not a failure) {url}")
+            elif not isinstance(status, int) or status >= 400:
                 fails.append(f"link failed ({status}): {url}")
             else:
                 print(f"ok {status} {url}")
