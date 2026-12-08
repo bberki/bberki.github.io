@@ -1,0 +1,450 @@
+/* Emerald: developer-platform look. Full-bleed dark hero band with the intro beside
+   a code panel, light body with hairline 2-col cards and monospace code-chip tags.
+   One chromatic accent (emerald), everything else a grey ladder. System fonts only. */
+
+:root {
+    color-scheme: light;
+    --night: #1c1c1c;
+    --night-soft: #202020;
+    --night-line: #333;
+    --canvas: #fafafa;
+    --surface: #fff;
+    --ink: #171717;
+    --mute: #707070;
+    --hairline: #dfdfdf;
+    --hairline-strong: #c7c7c7;
+    --on-dark: #fff;
+    --on-dark-body: #b2b2b2;
+    --on-dark-mute: #9a9a9a;
+    --primary: #3ecf8e;
+    --primary-deep: #24b47e;
+    --on-primary: #171717;
+    --green-text: #11704a; /* emerald for text on light: #24b47e is only 2.7:1 on white */
+    --chip-bg: #ebf9f4;
+    --chip-line: #c9eedc;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --content: 1040px;
+    --gutter: 1.5rem;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--green-text);
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline-color: var(--green-text);
+}
+
+.skip-link {
+    border-color: var(--night-line);
+    border-radius: var(--radius-sm);
+    background: var(--night);
+    color: var(--on-dark);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.skip-link:focus-visible,
+.hero :focus-visible,
+.theme-switcher :focus-visible {
+    outline-color: var(--primary);
+}
+
+/* Theme switcher (position from base.css): a dark chip that reads on the band and the body */
+.theme-switcher {
+    border-color: var(--night-line);
+    border-radius: var(--radius);
+    padding: 0.3rem 0.4rem 0.3rem 0.65rem;
+    background: var(--night-soft);
+    color: var(--on-dark);
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.theme-switcher label {
+    color: var(--on-dark-mute);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+}
+
+.theme-switcher select {
+    border-color: #4a4a4a;
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.4rem;
+}
+
+/* Full-width main; each section keeps its content in a centered column */
+.container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+section {
+    --pad-x: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+    padding: 3.5rem var(--pad-x);
+}
+
+section + section {
+    padding-top: 1rem;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 500;
+}
+
+h2 {
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+    font-size: 1.375rem; /* heading-lg 22px */
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.section-intro {
+    margin: -0.5rem 0 1.25rem;
+    color: var(--mute);
+    font-size: 0.9375rem;
+}
+
+/* Hero: the dark band, intro left and the code panel right */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+    padding-top: 5.5rem;
+    padding-bottom: 5rem;
+    border-bottom: 1px solid var(--night-line);
+    background: var(--night);
+    color: var(--on-dark);
+}
+
+.hero > * {
+    grid-column: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+
+.hero h1 {
+    color: var(--on-dark);
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+}
+
+.lead {
+    max-width: 36rem;
+    margin: 1.25rem 0 0;
+    color: var(--on-dark-body);
+    font-size: 1.125rem; /* body-lg */
+    line-height: 1.55;
+}
+
+.meta {
+    margin: 1rem 0 0;
+    color: var(--on-dark-mute);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius-sm);
+    background: var(--night-soft);
+    color: var(--on-dark);
+    font-size: 0.875rem; /* button-md */
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.button:hover {
+    text-decoration: none;
+    border-color: #4a4a4a;
+    background: #2a2a2a;
+}
+
+.button.primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+a.button.primary:hover {
+    border-color: var(--primary-deep);
+    background: var(--primary-deep);
+}
+
+/* Decorative code panel (aria-hidden; duplicates the intro) */
+.hero .deco-code {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin: 0;
+    padding: 2.5rem 1.25rem 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius);
+    background:
+        radial-gradient(circle at 1.125rem 1.125rem, #4a4a4a 0.25rem, transparent 0.27rem),
+        radial-gradient(circle at 1.75rem 1.125rem, #4a4a4a 0.25rem, transparent 0.27rem),
+        radial-gradient(circle at 2.375rem 1.125rem, #4a4a4a 0.25rem, transparent 0.27rem),
+        linear-gradient(var(--night-line), var(--night-line)) 0 2.25rem / 100% 1px no-repeat,
+        var(--night-soft);
+    color: var(--on-dark-mute);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    tab-size: 2;
+}
+
+.hero .deco-code::first-line {
+    color: var(--primary);
+}
+
+/* Cards: white, hairline, 2 columns with gaps */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--hairline-strong);
+}
+
+.card h3 {
+    color: var(--ink);
+    font-size: 1.125rem; /* heading-md */
+    line-height: 1.4;
+}
+
+.card p {
+    margin: 0.375rem 0 0;
+    color: var(--mute);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+/* Tags as monospace code chips */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.0625rem 0.4375rem;
+    border: 1px solid var(--chip-line);
+    border-radius: 4px;
+    background: var(--chip-bg);
+    color: var(--green-text);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.card .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* More on GitHub: a white hairline table */
+.more-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.more-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 0.875rem 1.25rem;
+}
+
+.more-list li + li {
+    border-top: 1px solid var(--hairline);
+}
+
+.more-list a {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.more-desc {
+    min-width: 0;
+    color: var(--mute);
+    font-size: 0.875rem;
+}
+
+.more-lang {
+    color: var(--mute);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.more-all {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Skills: larger code chips */
+.skills {
+    margin-top: 0;
+    gap: 0.5rem;
+}
+
+.skills li {
+    padding: 0.3125rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 2rem 1.5rem 2.5rem;
+    color: var(--mute);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero .deco-code {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 2.5rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 720px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --gutter: 1rem;
+    }
+
+    section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    section + section {
+        padding-top: 0.5rem;
+    }
+
+    .hero {
+        padding-top: 3.5rem;
+        padding-bottom: 3rem;
+    }
+
+    .lead {
+        font-size: 1.0625rem;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .hero .deco-code {
+        font-size: 0.75rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .more-list li {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.875rem 1rem;
+    }
+
+    .more-lang {
+        text-align: left;
+    }
+}
