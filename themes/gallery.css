@@ -1,0 +1,464 @@
+/* Gallery: big centered headlines and lots of whitespace. Each featured project is a
+   full-width tile, alternating black and parchment, with a decorative rounded panel
+   (pseudo-element only). Demos, More, Skills and the footer are simpler centered sections. */
+
+:root {
+    color-scheme: light;
+    --canvas: #fff;
+    --parchment: #f5f5f7;
+    --ink: #1d1d1f;
+    --secondary: #6e6e73; /* secondary text: 5.07:1 on white, 4.66:1 on parchment */
+    --on-dark: #f5f5f7; /* 19.29:1 on black */
+    --on-dark-muted: #ccc; /* 13.08:1 on black */
+    --tile-dark: #000;
+    --link: #0066cc; /* 5.57:1 on white, 5.11:1 on parchment */
+    --link-on-dark: #2997ff; /* 6.96:1 on black */
+    --focus: #0071e3;
+    --hairline: #e0e0e0;
+    --chip-dark: rgba(255, 255, 255, 0.14); /* ~#242424 on black: text 14.26:1 */
+    --radius-panel: 18px;
+    --content: 980px;
+    --gutter: 1.5rem;
+    --pad-x: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+/* Parchment page under the white main column, so the mobile bottom padding from
+   base.css continues the footer color instead of a white strip. */
+body {
+    margin: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline-color: var(--focus);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    border-color: var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--link);
+    font-size: 0.875rem;
+}
+
+/* Theme switcher (position from base.css) */
+.theme-switcher {
+    border-color: var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 0.8125rem;
+}
+
+.theme-switcher label {
+    color: var(--secondary);
+}
+
+.theme-switcher select {
+    border-color: var(--hairline);
+    border-radius: 6px;
+}
+
+/* Page: full width, each section centers its own content */
+.container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+}
+
+section {
+    padding: 5rem var(--pad-x);
+    text-align: center;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: inherit;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+.section-intro {
+    margin: 0.75rem auto 0;
+    max-width: 36rem;
+    color: var(--secondary);
+    font-size: 1.1875rem;
+}
+
+/* Hero: white, centered */
+.hero {
+    padding-top: 6.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--secondary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    overflow-wrap: break-word;
+}
+
+.lead {
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+    font-size: clamp(1.125rem, 2.4vw, 1.3125rem);
+    line-height: 1.45;
+}
+
+.meta {
+    margin: 1rem 0 0;
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Buttons read as Apple text links with a chevron */
+.button {
+    color: var(--link);
+    font-size: 1.1875rem;
+}
+
+.button::after,
+.card .card-links a::after {
+    content: "\203A";
+    display: inline-block;
+    margin-left: 0.25em;
+}
+
+/* Cards: shared */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.card h3 {
+    letter-spacing: -0.5px;
+    overflow-wrap: break-word;
+}
+
+.card p {
+    margin: 0.5rem 0 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.card .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.75rem;
+    margin: 1.5rem 0 0;
+}
+
+/* Featured projects: full-bleed tiles. The grid spans the full page width (the section
+   has no inline padding), and each tile pads its own content to the centered column. */
+#projects {
+    padding-inline: 0;
+    padding-bottom: 0;
+}
+
+#projects h2 {
+    padding: 0 var(--pad-x) 3.5rem;
+}
+
+#projects .grid {
+    display: block;
+}
+
+.project-card {
+    padding: 5.5rem var(--pad-x) 0;
+    overflow: hidden;
+    background: var(--parchment);
+    color: var(--ink);
+}
+
+.project-card:nth-child(odd) {
+    background: var(--tile-dark);
+    color: var(--on-dark);
+}
+
+.project-card h3 {
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    line-height: 1.07;
+    letter-spacing: -1.5px;
+}
+
+.project-card p {
+    max-width: 40rem;
+    margin-top: 1rem;
+    font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
+    line-height: 1.5;
+}
+
+.project-card:nth-child(odd) p {
+    color: var(--on-dark-muted);
+}
+
+.project-card:nth-child(odd) .tags li {
+    background: var(--chip-dark);
+    color: var(--on-dark);
+}
+
+.project-card .card-links {
+    font-size: 1.1875rem;
+}
+
+.project-card:nth-child(odd) .card-links a {
+    color: var(--link-on-dark);
+}
+
+.project-card:nth-child(odd) :focus-visible {
+    outline-color: var(--link-on-dark);
+}
+
+/* Decorative "product" panel: rounded gradient with the card's icon, bleeding off the
+   bottom edge of the tile. */
+.project-card::after {
+    content: attr(data-icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 34rem);
+    height: clamp(8rem, 26vw, 13rem);
+    margin: 3rem auto -1.5rem;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(135deg, #dcdce1, #fff);
+    box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px;
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    line-height: 1;
+}
+
+.project-card:nth-child(odd)::after {
+    background: linear-gradient(135deg, #2a2a2c, #48484a);
+    box-shadow: none;
+}
+
+/* Demos: a simple two-column grid of parchment panels */
+#demos .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+}
+
+.demo-card {
+    padding: 2.5rem 1.75rem 2rem;
+    border-radius: var(--radius-panel);
+    background: var(--parchment);
+}
+
+.demo-card::before {
+    content: attr(data-icon);
+    margin-bottom: 1rem;
+    font-size: 2.75rem;
+    line-height: 1;
+}
+
+.demo-card h3 {
+    font-size: 1.5rem;
+    line-height: 1.17;
+}
+
+.demo-card p {
+    color: var(--secondary);
+}
+
+.demo-card .card-links {
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+/* More on GitHub: parchment band, list in a white rounded panel */
+#more {
+    background: var(--parchment);
+}
+
+.more-list {
+    max-width: 48rem;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+    border-radius: var(--radius-panel);
+    background: var(--canvas);
+    list-style: none;
+    text-align: left;
+}
+
+.more-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    font-size: 1rem;
+}
+
+.more-list li + li {
+    border-top: 1px solid var(--hairline);
+}
+
+.more-list a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.more-desc {
+    min-width: 0;
+    color: var(--secondary);
+}
+
+.more-lang {
+    justify-self: end;
+    color: var(--secondary);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+}
+
+.more-all {
+    margin: 1.75rem 0 0;
+    font-size: 1.1875rem;
+}
+
+/* Skills: centered pills */
+.skills {
+    margin-top: 2rem;
+}
+
+.skills li {
+    padding: 0.5rem 1.125rem;
+    background: var(--parchment);
+    font-size: 1rem;
+}
+
+/* Footer: parchment fine print */
+.site-footer {
+    padding: 1.5rem var(--pad-x) 2.5rem;
+    border-top: 1px solid var(--hairline);
+    background: var(--parchment);
+    color: var(--secondary);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --gutter: 1.25rem;
+    }
+
+    section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .hero {
+        padding-top: 4.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    #projects {
+        padding-bottom: 0;
+    }
+
+    #projects h2 {
+        padding-bottom: 2.5rem;
+    }
+
+    .project-card {
+        padding-top: 4rem;
+    }
+
+    .project-card::after {
+        margin-top: 2.5rem;
+    }
+
+    #demos .grid {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 2rem;
+    }
+
+    .demo-card {
+        padding: 2rem 1.25rem 1.75rem;
+    }
+
+    .more-list {
+        padding: 0 1.25rem;
+    }
+
+    .more-list li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .more-lang {
+        justify-self: start;
+    }
+}
