@@ -399,12 +399,13 @@ a.button.primary:hover {
     .card .tags { grid-area: tags; }
     .card .card-links { grid-area: links; align-self: start; }
 
+    /* language sits under the description until the three-column width */
     .more-list li {
-        grid-template-columns: 12.5rem minmax(0, 1fr) auto;
+        grid-template-columns: 12.5rem minmax(0, 1fr);
     }
 
     .more-lang {
-        text-align: right;
+        grid-column: 2;
     }
 }
 
@@ -515,6 +516,17 @@ a.button.primary:hover {
     }
 }
 
+/* Narrow main column beside the sidebar: More rows stack, as on phones */
+@media (min-width: 50rem) and (max-width: 63.9375rem) and (min-height: 30rem) {
+    .more-list li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .more-lang {
+        grid-column: auto;
+    }
+}
+
 /* Three-column rows when the main column is wide enough */
 @media (min-width: 72rem) {
     .card {
@@ -529,5 +541,14 @@ a.button.primary:hover {
         align-self: start;
         justify-content: flex-end;
         margin-top: 0.125rem;
+    }
+
+    .more-list li {
+        grid-template-columns: 12.5rem minmax(0, 1fr) auto;
+    }
+
+    .more-lang {
+        grid-column: auto;
+        text-align: right;
     }
 }
