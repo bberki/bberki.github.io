@@ -84,27 +84,6 @@ a:hover {
     box-shadow: var(--shadow-pop);
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    border-color: var(--hairline-strong);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-    box-shadow: var(--shadow-pop);
-}
-
-.theme-switcher label {
-    color: var(--secondary-text);
-}
-
-.theme-switcher select {
-    border-color: var(--secondary); /* 4.48:1 on white */
-    border-radius: 4px;
-    padding: 0.15rem 0.3rem;
-}
-
 /* Page: full-width cover, everything else in a narrow centered column */
 .container {
     max-width: none;

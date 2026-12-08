@@ -89,31 +89,6 @@ a:hover {
     box-shadow: var(--shadow);
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    border-color: var(--hairline);
-    border-radius: 999px;
-    padding: 0.3rem 0.4rem 0.3rem 0.75rem;
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-    box-shadow: var(--shadow);
-}
-
-.theme-switcher label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    color: var(--label);
-}
-
-.theme-switcher select {
-    border-color: var(--hairline-strong);
-    border-radius: 999px;
-    padding: 0.15rem 0.5rem;
-}
-
 .container {
     max-width: 960px;
     margin: 0 auto;

@@ -45,17 +45,6 @@ a:hover {
     color: var(--accent);
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--text);
-}
-
-.theme-switcher select {
-    border-color: var(--muted); /* 6.98:1 on --surface */
-}
-
 .container {
     max-width: 960px;
     margin: 0 auto;

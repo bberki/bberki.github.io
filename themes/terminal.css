@@ -55,22 +55,6 @@ a:hover {
     font-size: 0.875rem;
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    border-color: var(--ink);
-    border-radius: 0;
-    background: var(--canvas);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-}
-
-.theme-switcher select {
-    border-color: var(--ink);
-    border-radius: 0;
-    font-family: var(--font);
-}
-
 /* The terminal window */
 .container {
     max-width: 960px;
@@ -106,13 +90,6 @@ a:hover {
 .deco-termbar span {
     margin-left: auto;
     color: var(--body);
-}
-
-/* the fixed top-right switcher overlaps the title bar until the window is centered with room to spare */
-@media (min-width: 641px) and (max-width: 1250px) {
-    .deco-termbar {
-        padding-right: 10.5rem;
-    }
 }
 
 section {

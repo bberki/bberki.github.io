@@ -64,33 +64,8 @@ a:hover {
 }
 
 .skip-link:focus-visible,
-.hero :focus-visible,
-.theme-switcher :focus-visible {
+.hero :focus-visible {
     outline-color: var(--primary);
-}
-
-/* Theme switcher (position from base.css): a dark chip that reads on the band and the body */
-.theme-switcher {
-    border-color: var(--night-line);
-    border-radius: var(--radius);
-    padding: 0.3rem 0.4rem 0.3rem 0.65rem;
-    background: var(--night-soft);
-    color: var(--on-dark);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-}
-
-.theme-switcher label {
-    color: var(--on-dark-mute);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-}
-
-.theme-switcher select {
-    border-color: var(--on-dark-mute); /* 5.79:1 on --night-soft */
-    border-radius: var(--radius-sm);
-    padding: 0.15rem 0.4rem;
 }
 
 /* Full-width main; each section keeps its content in a centered column */

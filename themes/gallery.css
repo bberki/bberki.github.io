@@ -61,25 +61,6 @@ a:hover {
     font-size: 0.875rem;
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    border-color: var(--hairline);
-    border-radius: 8px;
-    background: var(--canvas);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-}
-
-.theme-switcher label {
-    color: var(--secondary);
-}
-
-.theme-switcher select {
-    border-color: var(--secondary); /* 5.07:1 on white */
-    border-radius: 6px;
-}
-
 /* Page: full width, each section centers its own content */
 .container {
     max-width: none;

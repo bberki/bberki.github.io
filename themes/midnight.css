@@ -74,26 +74,6 @@ a:hover {
     font-weight: 500;
 }
 
-/* Theme switcher (position from base.css) */
-.theme-switcher {
-    border-color: var(--hairline-strong);
-    border-radius: var(--radius);
-    background: var(--surface-3);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.8125rem;
-}
-
-.theme-switcher label {
-    color: var(--muted);
-}
-
-.theme-switcher select {
-    border-color: var(--muted); /* 5.42:1 on --surface-3 */
-    border-radius: var(--radius-sm);
-    padding: 0.15rem 0.4rem;
-}
-
 /* Section nav: a sticky top bar by default, the sidebar nav on wide screens */
 .site-nav {
     display: block;
@@ -409,15 +389,13 @@ a.button.primary:hover {
     }
 }
 
-/* Under 800px between the bottom-switcher breakpoint and the sidebar: keep nav links clear of the top-right switcher */
-@media (min-width: 40.0625rem) and (max-width: 49.9375rem) {
-    .site-nav {
-        padding-right: 11rem;
-    }
-}
-
 /* Sidebar layout: wide and tall enough for the fixed column */
 @media (min-width: 50rem) and (min-height: 30rem) {
+    /* center the design dock on the content column, clear of the sidebar */
+    :root {
+        --dock-offset: var(--side);
+    }
+
     body {
         padding-left: var(--side);
     }
@@ -499,15 +477,6 @@ a.button.primary:hover {
 
     .site-nav a {
         padding: 0.375rem 0.5rem;
-    }
-
-    /* switcher joins the sidebar, above the profile links */
-    .theme-switcher {
-        top: auto;
-        right: auto;
-        bottom: 4.75rem;
-        left: 1.5rem;
-        z-index: 5;
     }
 
     .site-footer {
