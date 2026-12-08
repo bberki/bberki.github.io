@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = ["hero", "projects", "demos", "more", "skills"]
-FORBIDDEN = [r"Connect 4", r"Unity"]
+FORBIDDEN = [r"\bConnect 4\b", r"\bUnity\b"]
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
