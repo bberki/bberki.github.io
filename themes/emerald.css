@@ -109,6 +109,10 @@ section + section {
     padding-top: 1rem;
 }
 
+.hero + section {
+    padding-top: 3rem;
+}
+
 h1,
 h2,
 h3 {
@@ -418,6 +422,10 @@ a.button.primary:hover {
 
     section + section {
         padding-top: 0.5rem;
+    }
+
+    .hero + section {
+        padding-top: 2rem;
     }
 
     .hero {
