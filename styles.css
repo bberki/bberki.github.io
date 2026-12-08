@@ -8,7 +8,6 @@
     --muted: #9aa6b2;
     --accent: #5eb6ff;
     --accent-soft: rgba(94, 182, 255, 0.12);
-    --todo: #e3b341;
     --radius: 10px;
     --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -163,17 +162,6 @@ a.button:hover {
 a.button.primary:hover {
     background: #82c6ff;
     border-color: #82c6ff;
-}
-
-.todo {
-    color: var(--todo);
-}
-
-.button.todo {
-    border-style: dashed;
-    background: transparent;
-    color: var(--todo);
-    cursor: default;
 }
 
 /* Cards */
