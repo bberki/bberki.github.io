@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check index.html against the portfolio spec. Use --online to also test external links."""
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -8,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = ["hero", "projects", "demos", "more", "skills"]
-FORBIDDEN = ["Connect 4", "Unity"]
+FORBIDDEN = [r"Connect 4", r"Unity"]
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -50,7 +51,6 @@ def fetch(url):
             status = str(e)
         if method == "GET":
             return status
-    return status
 
 
 def main():
@@ -72,12 +72,12 @@ def main():
         href = (a.get("href") or "").strip()
         if href in ("", "#"):
             fails.append(f"empty or '#' href on link: {a}")
-        if a.get("target") == "_blank" and "noopener" not in (a.get("rel") or "").split():
+        if (a.get("target") or "").lower() == "_blank" and "noopener" not in (a.get("rel") or "").lower().split():
             fails.append(f"target=_blank without rel=noopener: {href}")
 
     text = html
     for bad in FORBIDDEN:
-        if bad in text:
+        if re.search(bad, text):
             fails.append(f"forbidden string present: {bad!r}")
 
     if online:
