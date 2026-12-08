@@ -110,7 +110,7 @@ a:hover {
 }
 
 .theme-switcher select {
-    border-color: var(--hairline);
+    border-color: var(--secondary); /* 5.73:1 on --surface-soft */
     border-radius: var(--radius);
     padding: 0.15rem 0.35rem;
     background-color: var(--surface-soft);
@@ -334,6 +334,7 @@ a.button.primary:hover {
 /* "Public" visibility chip (chrome only) */
 .card h3::after {
     content: "Public";
+    content: "Public" / "";
     display: inline-block;
     margin-left: 0.5rem;
     padding: 0 0.4375rem;
@@ -400,11 +401,6 @@ a.button.primary:hover {
 
 .card[data-lang="HTML"] {
     --lang: #e34c26;
-}
-
-.card[data-lang="Jupyter Notebook"],
-.card[data-lang="Jupyter"] {
-    --lang: #da5b0b;
 }
 
 .card .card-links {
@@ -557,6 +553,17 @@ a.button.primary:hover {
     :root {
         --gutter: 1rem;
         --cell: 32px;
+    }
+
+    /* the body's bottom padding (clear of the switcher) must not show graph paper under the footer */
+    body {
+        background-image:
+            linear-gradient(var(--canvas), var(--canvas)),
+            linear-gradient(var(--grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 100% 3.5rem, var(--cell) var(--cell), var(--cell) var(--cell);
+        background-position: 0 100%, -1px -1px, -1px -1px;
+        background-repeat: no-repeat, repeat, repeat;
     }
 
     .container {

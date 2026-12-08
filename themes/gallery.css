@@ -76,7 +76,7 @@ a:hover {
 }
 
 .theme-switcher select {
-    border-color: var(--hairline);
+    border-color: var(--secondary); /* 5.07:1 on white */
     border-radius: 6px;
 }
 
@@ -157,7 +157,7 @@ h2 {
     list-style: none;
 }
 
-/* Buttons read as Apple text links with a chevron */
+/* Buttons read as plain text links with a chevron */
 .button {
     color: var(--link);
     font-size: 1.1875rem;
@@ -166,6 +166,7 @@ h2 {
 .button::after,
 .card .card-links a::after {
     content: "\203A";
+    content: "\203A" / "";
     display: inline-block;
     margin-left: 0.25em;
 }
@@ -281,6 +282,7 @@ h2 {
    bottom edge of the tile. */
 .project-card::after {
     content: attr(data-icon);
+    content: attr(data-icon) / "";
     display: flex;
     align-items: center;
     justify-content: center;
@@ -315,6 +317,7 @@ h2 {
 
 .demo-card::before {
     content: attr(data-icon);
+    content: attr(data-icon) / "";
     margin-bottom: 1rem;
     font-size: 2.75rem;
     line-height: 1;

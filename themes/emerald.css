@@ -88,7 +88,7 @@ a:hover {
 }
 
 .theme-switcher select {
-    border-color: #4a4a4a;
+    border-color: var(--on-dark-mute); /* 5.79:1 on --night-soft */
     border-radius: var(--radius-sm);
     padding: 0.15rem 0.4rem;
 }
@@ -230,7 +230,8 @@ a.button.primary:hover {
     align-self: center;
     margin: 0;
     padding: 2.5rem 1.25rem 1.25rem;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     border: 1px solid var(--night-line);
     border-radius: var(--radius);
     background:
@@ -399,8 +400,6 @@ a.button.primary:hover {
         grid-column: 1;
         grid-row: auto;
         margin-top: 2.5rem;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
     }
 }
 

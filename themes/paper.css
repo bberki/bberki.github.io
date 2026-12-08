@@ -100,7 +100,7 @@ a:hover {
 }
 
 .theme-switcher select {
-    border-color: var(--hairline-strong);
+    border-color: var(--secondary); /* 4.48:1 on white */
     border-radius: 4px;
     padding: 0.15rem 0.3rem;
 }
@@ -299,6 +299,7 @@ a.button.primary:hover {
 
 .card::before {
     content: attr(data-icon);
+    content: attr(data-icon) / "";
     font-size: 1.25rem;
     line-height: 1.3;
 }

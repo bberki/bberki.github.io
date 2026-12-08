@@ -89,7 +89,7 @@ a:hover {
 }
 
 .theme-switcher select {
-    border-color: var(--hairline-strong);
+    border-color: var(--muted); /* 5.42:1 on --surface-3 */
     border-radius: var(--radius-sm);
     padding: 0.15rem 0.4rem;
 }
@@ -148,7 +148,7 @@ h3 {
     color: var(--ink);
 }
 
-/* Section labels: small, muted, Linear-style eyebrow */
+/* Section labels: small, muted eyebrow */
 h2 {
     margin-bottom: 0.75rem;
     color: var(--muted);

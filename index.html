@@ -12,13 +12,16 @@
         (function () {
             var r = document.documentElement;
             try {
-                var t = localStorage.getItem("theme");
+                var t = localStorage.getItem("bberki-portfolio-theme");
                 if (t && (r.getAttribute("data-themes") || "").split(/\s+/).indexOf(t) > -1) {
                     document.getElementById("theme-css").href = "themes/" + t + ".css";
                 } else {
                     t = "default";
                 }
                 r.dataset.theme = t;
+                if (/^(mono|emerald|paper|terminal|grid|gallery)$/.test(t)) {
+                    document.querySelector('meta[name="color-scheme"]').content = "light";
+                }
             } catch (e) {
                 r.dataset.theme = "default";
             }

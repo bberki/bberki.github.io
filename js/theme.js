@@ -7,6 +7,7 @@
     var select = document.getElementById("theme-select");
     if (!link || !box || !select) return;
 
+    var LIGHT = ["mono", "emerald", "paper", "terminal", "grid", "gallery"];
     var ids = (root.getAttribute("data-themes") || "default").trim().split(/\s+/);
     var current = ids.indexOf(root.dataset.theme) > -1 ? root.dataset.theme : "default";
 
@@ -23,8 +24,10 @@
         if (ids.indexOf(id) === -1) return;
         link.href = "themes/" + id + ".css";
         root.dataset.theme = id;
+        var scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.content = LIGHT.indexOf(id) > -1 ? "light" : "dark";
         try {
-            localStorage.setItem("theme", id);
+            localStorage.setItem("bberki-portfolio-theme", id);
         } catch (e) {
             // storage blocked: the choice lasts for this page view only
         }

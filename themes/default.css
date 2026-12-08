@@ -52,6 +52,10 @@ a:hover {
     color: var(--text);
 }
 
+.theme-switcher select {
+    border-color: var(--muted); /* 6.98:1 on --surface */
+}
+
 .container {
     max-width: 960px;
     margin: 0 auto;

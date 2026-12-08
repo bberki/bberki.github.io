@@ -8,7 +8,6 @@
     --canvas: #fff;
     --ink: #000;
     --body: #737373; /* secondary text: 4.74:1 on #fff, 4.54:1 on --surface */
-    --mute: #a3a3a3; /* non-text only (2.52:1 on white): dividers, cursor */
     --surface: #fafafa;
     --hairline: #e5e5e5;
     --hairline-strong: #d4d4d4;
@@ -109,6 +108,13 @@ a:hover {
     color: var(--body);
 }
 
+/* the fixed top-right switcher overlaps the title bar until the window is centered with room to spare */
+@media (min-width: 641px) and (max-width: 1250px) {
+    .deco-termbar {
+        padding-right: 10.5rem;
+    }
+}
+
 section {
     padding: 1.75rem var(--pad) 0;
 }
@@ -132,22 +138,27 @@ section h2::before,
 
 .hero::before {
     content: "$ whoami";
+    content: "$ whoami" / "";
 }
 
 #projects h2::before {
     content: "$ ls featured/";
+    content: "$ ls featured/" / "";
 }
 
 #demos h2::before {
     content: "$ ls demos/";
+    content: "$ ls demos/" / "";
 }
 
 #more h2::before {
     content: "$ ls more/";
+    content: "$ ls more/" / "";
 }
 
 #skills h2::before {
     content: "$ cat skills.txt";
+    content: "$ cat skills.txt" / "";
 }
 
 h2 {
@@ -203,6 +214,7 @@ h2 {
 
 .meta::before {
     content: "# ";
+    content: "# " / "";
 }
 
 .hero-links {
@@ -278,6 +290,7 @@ a.button.primary:hover {
 
 .card h3::after {
     content: "/";
+    content: "/" / "";
     color: var(--body);
     font-weight: 400;
 }
@@ -315,6 +328,7 @@ a.button.primary:hover {
 
 .card .card-links a::before {
     content: "› ";
+    content: "› " / "";
 }
 
 /* More on GitHub: an `ls -l` style table */
@@ -364,6 +378,7 @@ a.button.primary:hover {
 /* Closing prompt with a static block cursor (no animation) */
 .container::after {
     content: "$ \2588";
+    content: "$ \2588" / "";
     padding: 1.75rem var(--pad) 0;
     color: var(--body);
 }
