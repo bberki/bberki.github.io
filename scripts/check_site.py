@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = ["hero", "projects", "demos", "more", "skills"]
 FORBIDDEN = [r"\bConnect 4\b", r"\bUnity\b"]
+DECOS = ["cover", "page-icon", "avatar", "handle", "termbar", "code"]
+FONT_BUDGET = 150 * 1024
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -19,9 +21,11 @@ class Page(HTMLParser):
         self.ids, self.links = set(), []
         self.stack = []  # (tag, section id or None) for open elements
         self.counts = {}  # (section id, class) -> descendant count
+        self.elements = []  # (tag, attrs dict) for every start tag
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.elements.append((tag, a))
         if a.get("id"):
             self.ids.add(a["id"])
         for sec in {s for _, s in self.stack if s}:
@@ -53,6 +57,79 @@ def fetch(url):
             return status
 
 
+def classes(a):
+    return (a.get("class") or "").split()
+
+
+def check_themes(html, page, fails):
+    """Theme infrastructure: data-themes, stylesheet/script wiring, hooks, CSS urls."""
+    root = next((a for t, a in page.elements if t == "html"), {})
+    ids = (root.get("data-themes") or "").split()
+    stems = {p.stem for p in (ROOT / "themes").glob("*.css")}
+    if not ids:
+        fails.append("<html> lacks data-themes")
+    else:
+        if ids[0] != "default":
+            fails.append(f"data-themes must start with 'default', got {ids[0]!r}")
+        if set(ids) != stems:
+            fails.append(f"data-themes {sorted(set(ids))} != themes/*.css {sorted(stems)}")
+
+    links = [a for t, a in page.elements if t == "link"]
+    if not any(a.get("id") == "theme-css" and a.get("href") == "themes/default.css" for a in links):
+        fails.append('missing <link id="theme-css" href="themes/default.css">')
+    if not any(a.get("href") == "css/base.css" and a.get("rel") == "stylesheet" for a in links):
+        fails.append("missing stylesheet link css/base.css")
+    if not any(t == "script" and a.get("src") == "js/theme.js" and "defer" in a for t, a in page.elements):
+        fails.append('missing <script src="js/theme.js" defer>')
+
+    m_link = re.search(r'<link[^>]*\bid="theme-css"[^>]*>', html)
+    m_head = html.find("</head>")
+    inline = [m for m in re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S)
+              if "localStorage" in m.group(1)]
+    if not inline:
+        fails.append("missing inline theme snippet (<script> using localStorage) in <head>")
+    elif not (m_link and m_link.end() <= inline[0].start() and inline[0].end() <= m_head):
+        fails.append("inline theme snippet must come after #theme-css and before </head>")
+
+    for t, a in page.elements:
+        c = classes(a)
+        if "project-card" in c or "demo-card" in c:
+            for attr in ("data-lang", "data-icon"):
+                if not a.get(attr):
+                    fails.append(f"card missing {attr}: {a.get('class')}")
+        if "deco" in c and a.get("aria-hidden") != "true":
+            fails.append(f'.deco without aria-hidden="true": {a.get("class")}')
+    deco_classes = {cl for t, a in page.elements if "deco" in classes(a) for cl in classes(a)}
+    for name in DECOS:
+        if f"deco-{name}" not in deco_classes:
+            fails.append(f"missing decorative slot .deco-{name}")
+
+    sw = [a for t, a in page.elements if "theme-switcher" in classes(a)]
+    if not sw:
+        fails.append("missing .theme-switcher")
+    elif not all("hidden" in a for a in sw):
+        fails.append(".theme-switcher must have the hidden attribute in the HTML")
+
+    for css in sorted((ROOT / "css").glob("*.css")) + sorted((ROOT / "themes").glob("*.css")):
+        rel = css.relative_to(ROOT).as_posix()
+        font_bytes, seen = 0, set()
+        for m in re.finditer(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)", css.read_text(encoding="utf-8")):
+            ref = m.group(2).strip()
+            if ref.startswith("data:") or ref.startswith("#"):
+                continue
+            if re.match(r"^([a-z]+:)?//", ref, re.I):
+                fails.append(f"{rel}: external url() not allowed: {ref}")
+                continue
+            target = (css.parent / ref.split("?")[0].split("#")[0]).resolve()
+            if not target.is_file():
+                fails.append(f"{rel}: url() points to missing file: {ref}")
+            elif target.suffix.lower() == ".woff2" and target not in seen:
+                seen.add(target)
+                font_bytes += target.stat().st_size
+        if font_bytes > FONT_BUDGET:
+            fails.append(f"{rel}: fonts total {font_bytes // 1024} KB > {FONT_BUDGET // 1024} KB")
+
+
 def main():
     online = "--online" in sys.argv[1:]
     html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -72,8 +149,12 @@ def main():
         href = (a.get("href") or "").strip()
         if href in ("", "#"):
             fails.append(f"empty or '#' href on link: {a}")
+        elif href.startswith("#") and href[1:] not in page.ids:
+            fails.append(f"in-page link to missing id: {href}")
         if (a.get("target") or "").lower() == "_blank" and "noopener" not in (a.get("rel") or "").lower().split():
             fails.append(f"target=_blank without rel=noopener: {href}")
+
+    check_themes(html, page, fails)
 
     text = html
     for bad in FORBIDDEN:

@@ -1,20 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-themes="default">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buğra Berk İnci — Software Developer</title>
     <meta name="description" content="Buğra Berk İnci, software developer and Ankara University student. Projects in Python and deep learning, C# / .NET, Java, and full-stack JavaScript.">
     <meta name="color-scheme" content="dark">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link id="theme-css" rel="stylesheet" href="themes/default.css">
+    <script>
+        (function () {
+            var r = document.documentElement;
+            try {
+                var t = localStorage.getItem("theme");
+                if (t && (r.getAttribute("data-themes") || "").split(/\s+/).indexOf(t) > -1) {
+                    document.getElementById("theme-css").href = "themes/" + t + ".css";
+                } else {
+                    t = "default";
+                }
+                r.dataset.theme = t;
+            } catch (e) {
+                r.dataset.theme = "default";
+            }
+        })();
+    </script>
+    <script src="js/theme.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#projects">Skip to projects</a>
 
+    <nav class="site-nav" aria-label="Sections">
+        <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#demos">Demos</a></li>
+            <li><a href="#more">More</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+    </nav>
+
+    <div class="theme-switcher" hidden><label for="theme-select">Theme</label><select id="theme-select"></select></div>
+
     <main class="container">
+        <div class="deco deco-termbar" aria-hidden="true"><span>~/bberki</span></div>
+
         <section id="hero" class="hero">
+            <div class="deco deco-cover" aria-hidden="true"></div>
+            <div class="deco deco-page-icon" aria-hidden="true">👨‍💻</div>
+            <div class="deco deco-avatar" aria-hidden="true">BB</div>
             <p class="eyebrow">Software Developer · Ankara University</p>
             <h1>Buğra Berk İnci</h1>
+            <p class="deco deco-handle" aria-hidden="true">bberki</p>
             <p class="lead">
                 I build software across the stack: deep-learning models in Python, .NET backends,
                 full-stack JavaScript apps, and Java desktop applications.
@@ -25,12 +60,17 @@
                 <li><a class="button primary" href="https://github.com/bberki" target="_blank" rel="noopener">GitHub</a></li>
                 <li><a class="button" href="https://www.linkedin.com/in/bugraberkinci/" target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
+            <pre class="deco deco-code" aria-hidden="true">const dev = {
+  name: "Buğra Berk İnci",
+  degree: "B.Sc. Software Engineering",
+  stack: ["Python", "C#", "Java", "JavaScript"]
+}</pre>
         </section>
 
         <section id="projects" aria-labelledby="projects-title">
             <h2 id="projects-title">Featured Projects</h2>
             <div class="grid">
-                <article class="card project-card">
+                <article class="card project-card" data-lang="Python" data-icon="🦷">
                     <h3>Dental-Net</h3>
                     <p>Biometric identification from panoramic dental X-rays for forensic and disaster-victim identification. A fine-tuned ResNet50, trained with curriculum-style augmentation (noise, rotation, partial tooth loss), feeds a fast vector similarity search that matches unknown individuals against a records database.</p>
                     <ul class="tags">
@@ -42,7 +82,7 @@
                     <p class="card-links"><a href="https://github.com/bberki/dental-id-tool" target="_blank" rel="noopener">Code</a></p>
                 </article>
 
-                <article class="card project-card">
+                <article class="card project-card" data-lang="C#" data-icon="🏥">
                     <h3>ClinicFlow</h3>
                     <p>Clinic management backend in .NET 8 built on Clean Architecture, with separate Domain, Application, Infrastructure and API layers. Uses CQRS through the Mediator pattern and JWT authentication.</p>
                     <ul class="tags">
@@ -56,7 +96,7 @@
                     <p class="card-links"><a href="https://github.com/bberki/ClinicFlow" target="_blank" rel="noopener">Code</a></p>
                 </article>
 
-                <article class="card project-card">
+                <article class="card project-card" data-lang="JavaScript" data-icon="🌦️">
                     <h3>Meteosphere</h3>
                     <p>Full-stack weather app with a React + Vite frontend and an Express + MongoDB API. Users can register and log in, save favorite cities, and comment on cities.</p>
                     <ul class="tags">
@@ -69,7 +109,7 @@
                     <p class="card-links"><a href="https://github.com/bberki/meteosphere" target="_blank" rel="noopener">Code</a></p>
                 </article>
 
-                <article class="card project-card">
+                <article class="card project-card" data-lang="Java" data-icon="📚">
                     <h3>Course Registration</h3>
                     <p>Java Swing desktop app with Student and Admin roles. Students build a cart of open courses under a 30-credit cap; admins manage the course list. Object-oriented design around an abstract User, Course and CourseManager.</p>
                     <ul class="tags">
@@ -86,7 +126,7 @@
             <h2 id="demos-title">Live Demos</h2>
             <p class="section-intro">Small browser projects you can try right now.</p>
             <div class="grid">
-                <article class="card demo-card">
+                <article class="card demo-card" data-lang="HTML" data-icon="⏱️">
                     <h3>Focus Assistant</h3>
                     <p>Productivity toolkit: a 5-minute-rule timer, a Pomodoro timer with progress, a task-splitting list, and a phone-lock timer.</p>
                     <ul class="tags">
@@ -100,7 +140,7 @@
                     </p>
                 </article>
 
-                <article class="card demo-card">
+                <article class="card demo-card" data-lang="JavaScript" data-icon="📱">
                     <h3>Mobile UI Test Dashboard</h3>
                     <p>React prototype for mobile UI consistency testing: test scenarios, simulated runs across device profiles (HD, FHD, 2K), and reports.</p>
                     <ul class="tags">
@@ -113,7 +153,7 @@
                     </p>
                 </article>
 
-                <article class="card demo-card">
+                <article class="card demo-card" data-lang="HTML" data-icon="🌼">
                     <h3>Dandelions</h3>
                     <p>Two-player abstract strategy game: Dandelions versus Wind on a 5×5 meadow over 7 rounds.</p>
                     <ul class="tags">
@@ -126,7 +166,7 @@
                     </p>
                 </article>
 
-                <article class="card demo-card">
+                <article class="card demo-card" data-lang="HTML" data-icon="🗡️">
                     <h3>Hollow Knight Tracker</h3>
                     <p>Boss and 112% completion tracker with filters, search, notes and progress bars. Saves to localStorage and supports JSON import/export.</p>
                     <ul class="tags">
